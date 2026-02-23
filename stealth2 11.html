@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEALTH2 — $STLH2</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --gold-dim: #7a5f2a;
+    --navy: #0d1628;
+    --navy-mid: #111e36;
+    --navy-light: #162440;
+    --navy-surface: #1a2a4a;
+    --text: #d4c9b0;
+    --muted: #5a6a8a;
+    --muted-light: #8a9ab8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.2;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(13,22,40,0.98), transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 0.35em;
+  }
+
+  .nav-contract {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+  }
+  .nav-contract:hover { color: var(--gold); border-color: var(--gold-dim); }
+
+  .nav-tg {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted-light);
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(100,160,220,0.2);
+    transition: all 0.3s;
+  }
+  .nav-tg:hover { color: #7ec8e3; border-color: rgba(100,160,220,0.5); }
+
+  .ticker {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    overflow: hidden;
+    padding: 0.65rem 0;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+  }
+  .ticker-inner span { color: var(--gold); margin: 0 0.5em; }
+  .ticker-inner em { color: var(--muted-light); font-style: normal; margin: 0 1.5em; }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 8rem 2rem 6rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 50% at 10% 90%, rgba(26,42,74,0.8) 0%, transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 50%, var(--navy) 100%);
+  }
+
+  .hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 70%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 20%, rgba(201,168,76,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 60%, rgba(201,168,76,0.25) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 55%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 40%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 25%, rgba(201,168,76,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 85%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 50%, rgba(201,168,76,0.2) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 15%, rgba(201,168,76,0.45) 0%, transparent 100%);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+    position: relative;
+  }
+
+  .hero-title {
+    font-size: clamp(5rem, 17vw, 15rem);
+    font-weight: 300;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201,168,76,0.35);
+    display: block;
+  }
+
+  .hero-title .solid {
+    color: var(--gold-light);
+    display: block;
+    text-shadow: 0 0 80px rgba(201,168,76,0.25);
+  }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--muted-light);
+    margin-top: 2.5rem;
+    max-width: 480px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 1s 0.7s forwards;
+    position: relative;
+  }
+
+  .exchange-section {
+    margin-top: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .exchange-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .exchange-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .btn-exchange {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.85rem 1.8rem;
+    border: 1px solid rgba(201,168,76,0.25);
+    color: var(--text);
+    background: rgba(13,22,40,0.8);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-exchange::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-exchange:hover {
+    border-color: var(--gold);
+    color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,168,76,0.12);
+  }
+  .btn-exchange:hover::before { opacity: 1; }
+
+  .btn-exchange.primary {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border-color: var(--gold-dim);
+    color: var(--gold-light);
+  }
+
+  .btn-exchange .ex-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    background: rgba(201,168,76,0.15);
+    color: var(--gold);
+  }
+
+  .chart-btn { border-color: rgba(100,180,120,0.3); color: #8ecba0; }
+  .chart-btn:hover { border-color: #8ecba0; color: #b0e0bc; box-shadow: 0 8px 30px rgba(100,180,120,0.1); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 3rem;
+    margin: 0.5rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, rgba(201,168,76,0.2), transparent); }
+  .divider-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+  }
+
+  section {
+    padding: 6rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.3), transparent);
+    max-width: 150px;
+  }
+
+  .tokenomics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.15);
+    margin-top: 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .token-stat {
+    background: var(--navy-mid);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .token-stat::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold-dim), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .token-stat:hover { background: var(--navy-light); }
+  .token-stat:hover::after { transform: scaleX(1); }
+
+  .token-stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .token-stat-value {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .token-stat-sub {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted-light);
+    margin-top: 0.5rem;
+  }
+
+  .buy-on-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.15);
+    margin-top: 1rem;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .buy-on-card {
+    background: var(--navy-mid);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: background 0.3s;
+    text-decoration: none;
+  }
+  .buy-on-card:hover { background: var(--navy-light); }
+
+  .buy-on-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+  }
+
+  .buy-on-desc {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--muted-light);
+    line-height: 1.5;
+  }
+
+  .buy-on-link {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    transition: color 0.3s;
+  }
+  .buy-on-card:hover .buy-on-link { color: var(--gold); }
+
+  .buy-on-arrow { display: inline-block; transition: transform 0.3s; }
+  .buy-on-card:hover .buy-on-arrow { transform: translateX(4px); }
+
+  .chart-card .buy-on-name { color: #8ecba0; }
+  .chart-card:hover .buy-on-link { color: #8ecba0; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .step {
+    padding: 2.2rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: var(--navy-mid);
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+
+  .step:hover {
+    border-color: rgba(201,168,76,0.35);
+    background: var(--navy-light);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .step-number {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 2.8rem;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 1rem;
+    transition: color 0.3s;
+  }
+  .step:hover .step-number { color: rgba(201,168,76,0.25); }
+
+  .step-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .step-desc {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted-light);
+    line-height: 1.7;
+  }
+
+  .step-desc code {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+    padding: 0.2em 0.5em;
+    display: inline-block;
+    margin-top: 0.6rem;
+    word-break: break-all;
+    font-style: normal;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 2px;
+    line-height: 1.6;
+  }
+
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 3rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .footer-logo {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 0.35em;
+    margin-bottom: 1rem;
+  }
+
+  .footer-note {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+  @media (max-width: 640px) {
+    nav { padding: 1.2rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .divider { padding: 0 1.5rem; }
+    footer { padding: 2.5rem 1.5rem; }
+    .btn-exchange { padding: 0.75rem 1.2rem; font-size: 0.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">$STLH2</div>
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    <a href="https://t.me/Slth_2" target="_blank" class="nav-tg">✈ Telegram</a>
+    <div class="nav-contract" id="contractBtn" onclick="copyContract()" title="Click to copy">
+      0x95b1...073ba3 ⎘
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-eyebrow">Base Chain &nbsp;·&nbsp; Stealth Launch</div>
+  <h1 class="hero-title">
+    <span class="outline">STEALTH</span>
+    <span class="solid">TWO</span>
+  </h1>
+  <p class="hero-subtitle">They didn't see the first one coming.<br>They won't see this one either.</p>
+  <div class="exchange-section">
+    <div class="exchange-label">— Available On —</div>
+    <div class="exchange-buttons">
+      <a href="https://app.uniswap.org/#/swap?outputCurrency=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3&chain=base" target="_blank" class="btn-exchange primary">
+        <span class="ex-icon">U</span> Uniswap
+      </a>
+      <a href="https://aerodrome.finance/swap?to=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="btn-exchange primary">
+        <span class="ex-icon">A</span> Aerodrome
+      </a>
+      <a href="https://baseswap.fi/swap?outputCurrency=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="btn-exchange primary">
+        <span class="ex-icon">B</span> BaseSwap
+      </a>
+      <a href="https://dexscreener.com/base/0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="btn-exchange chart-btn">
+        ◈ DexScreener
+      </a>
+      <a href="https://t.me/Slth_2" target="_blank" class="btn-exchange" style="border-color:rgba(100,160,220,0.25);color:#7ec8e3;">
+        ✈ Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>$STLH2</span> <em>·</em> STEALTH2 <em>·</em> <span>BASE CHAIN</span> <em>·</em> UNISWAP <em>·</em> AERODROME <em>·</em> BASESWAP <em>·</em> <span>0% TAX</span> <em>·</em> STEALTH LAUNCH <em>·</em> <span>$STLH2</span> <em>·</em> STEALTH2 <em>·</em> <span>BASE CHAIN</span> <em>·</em> UNISWAP <em>·</em> AERODROME <em>·</em> BASESWAP <em>·</em> <span>0% TAX</span> <em>·</em> STEALTH LAUNCH <em>·</em>
+  </div>
+</div>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">Tokenomics</div>
+  <div class="divider-line"></div>
+</div>
+
+<section id="tokenomics">
+  <div class="section-label reveal">Token Details</div>
+  <div class="tokenomics-grid reveal">
+    <div class="token-stat">
+      <div class="token-stat-label">Token Name</div>
+      <div class="token-stat-value" style="font-size:1.7rem;">Stealth2</div>
+      <div class="token-stat-sub">$STLH2</div>
+    </div>
+    <div class="token-stat">
+      <div class="token-stat-label">Network</div>
+      <div class="token-stat-value" style="font-size:1.7rem;">Base</div>
+      <div class="token-stat-sub">Ethereum Layer 2</div>
+    </div>
+    <div class="token-stat">
+      <div class="token-stat-label">Buy / Sell Tax</div>
+      <div class="token-stat-value">0%</div>
+      <div class="token-stat-sub">No hidden fees</div>
+    </div>
+    <div class="token-stat">
+      <div class="token-stat-label">Contract Address</div>
+      <div class="token-stat-value" style="font-size:0.58rem;font-family:'Share Tech Mono',monospace;word-break:break-all;color:var(--gold);line-height:1.6;">0x95b1f4450db8ac2da34862a2db37b41a4d073ba3</div>
+      <div class="token-stat-sub">Verified on Base</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">Where To Buy</div>
+  <div class="divider-line"></div>
+</div>
+
+<section id="buy">
+  <div class="section-label reveal">Trade $STLH2</div>
+  <div class="buy-on-grid reveal">
+    <a href="https://app.uniswap.org/#/swap?outputCurrency=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3&chain=base" target="_blank" class="buy-on-card">
+      <div class="buy-on-name">UNISWAP</div>
+      <div class="buy-on-desc">The leading decentralized exchange. Swap ETH for $STLH2 on Base in seconds.</div>
+      <div class="buy-on-link">Trade now <span class="buy-on-arrow">→</span></div>
+    </a>
+    <a href="https://aerodrome.finance/swap?to=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="buy-on-card">
+      <div class="buy-on-name">AERODROME</div>
+      <div class="buy-on-desc">Base's native DEX with deep liquidity and competitive rates.</div>
+      <div class="buy-on-link">Trade now <span class="buy-on-arrow">→</span></div>
+    </a>
+    <a href="https://baseswap.fi/swap?outputCurrency=0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="buy-on-card">
+      <div class="buy-on-name">BASESWAP</div>
+      <div class="buy-on-desc">Purpose-built for Base chain. Fast swaps, minimal fees.</div>
+      <div class="buy-on-link">Trade now <span class="buy-on-arrow">→</span></div>
+    </a>
+    <a href="https://dexscreener.com/base/0x95b1f4450db8ac2da34862a2db37b41a4d073ba3" target="_blank" class="buy-on-card chart-card">
+      <div class="buy-on-name">DEXSCREENER</div>
+      <div class="buy-on-desc">Track price, volume, and liquidity for $STLH2 in real time.</div>
+      <div class="buy-on-link">View chart <span class="buy-on-arrow">→</span></div>
+    </a>
+  </div>
+</section>
+
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-text">How To Buy</div>
+  <div class="divider-line"></div>
+</div>
+
+<section id="steps">
+  <div class="section-label reveal">Step By Step</div>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-number">01</div>
+      <div class="step-title">Get a Wallet</div>
+      <div class="step-desc">Download Coinbase Wallet or MetaMask. Switch your network to <em>Base</em>.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">02</div>
+      <div class="step-title">Add ETH on Base</div>
+      <div class="step-desc">Fund your wallet with ETH on Base. Buy directly in Coinbase Wallet or bridge from Ethereum via bridge.base.org.</div>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">03</div>
+      <div class="step-title">Swap for $STLH2</div>
+      <div class="step-desc">Open Uniswap, Aerodrome, or BaseSwap. Paste the contract address and swap ETH for $STLH2.
+        <code>0x95b1f4450db8ac2da34862a2db37b41a4d073ba3</code>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-number">04</div>
+      <div class="step-title">You're In</div>
+      <div class="step-desc">Welcome to Stealth2. The ghost moves in silence. Track your position on DexScreener.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">STLH2</div>
+  <p class="footer-note">$STLH2 is a community token deployed on Base. This is not financial advice. Always do your own research. The ghost moves in silence.</p>
+  <div style="margin-top:1.5rem;">
+    <a href="https://t.me/Slth_2" target="_blank" style="font-family:'Share Tech Mono',monospace;font-size:0.7rem;letter-spacing:0.2em;color:#7ec8e3;text-decoration:none;border:1px solid rgba(100,160,220,0.25);padding:0.6rem 1.5rem;transition:all 0.3s;display:inline-block;" onmouseover="this.style.borderColor='rgba(100,160,220,0.6)'" onmouseout="this.style.borderColor='rgba(100,160,220,0.25)'">✈ JOIN TELEGRAM</a>
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+
+  function copyContract() {
+    navigator.clipboard.writeText('0x95b1f4450db8ac2da34862a2db37b41a4d073ba3').then(() => {
+      const btn = document.getElementById('contractBtn');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      btn.style.color = 'var(--gold)';
+      setTimeout(() => { btn.textContent = orig; btn.style.color = ''; }, 1800);
+    });
+  }
+</script>
+</body>
+</html>
